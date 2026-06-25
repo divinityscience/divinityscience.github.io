@@ -27,6 +27,12 @@ export default function SmoothScrollInit() {
       requestAnimationFrame(raf);
     }
 
+    // Force scroll to top on fresh page load
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+
     initLenis();
 
     return () => {
