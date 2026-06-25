@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,14 +29,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${plusJakartaSans.variable} ${playfairDisplay.variable}`}>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `if("scrollRestoration"in history)history.scrollRestoration="manual";window.scrollTo(0,0);`,
-          }}
-        />
-      </head>
       <body>
+        <Script src="/scroll-top.js" strategy="beforeInteractive" />
         {children}
       </body>
     </html>
