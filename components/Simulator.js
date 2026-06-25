@@ -107,10 +107,13 @@ export default function Simulator() {
     }
   }, [activeStreamId]);
 
-  // Scroll to bottom of chat
+  // Scroll to bottom of chat (scoped to container only, not the page)
   useEffect(() => {
     if (chatEndRef.current) {
-      chatEndRef.current.scrollIntoView({ behavior: "smooth" });
+      const container = chatEndRef.current.parentElement;
+      if (container) {
+        container.scrollTop = container.scrollHeight;
+      }
     }
   }, [visibleMessages]);
 
